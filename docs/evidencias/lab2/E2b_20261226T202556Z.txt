@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E020 · repo=josquil/reservasalud · rama=main · commit=df99f7b · hora=2026-12-26T20:25:56Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":30581101,"name":"main protegida","target":"branch","source_type":"Repository","source":"josquil/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5aKuzOzgHSoW0","_links":{"self":{"href":"https://api.github.com/repos/josquil/reservasalud/rulesets/30581101"},"html":{"href":"https://github.com/josquil/reservasalud/rules/30581101"}},"created_at":"2026-12-26T21:08:03.990+01:00","updated_at":"2026-12-26T21:08:04.019+01:00"}]
+== CÓDIGO DE SALIDA: 0
