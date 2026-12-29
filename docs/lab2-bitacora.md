@@ -123,7 +123,16 @@ crítica 48 h · alta 7 días), ¿de cuánto tiempo disponéis para corregirla? 
 cómo la clasificó?
 Severidad High porque se trata de una inyección SQL, la vulnerabilidad afecta a la información sanitaria especialmente protegida (según el RGPD) y por comprometer la confidencialidad de los historiales médicos de los pacientes. La calculadora CVSS 3.1 la puntuó con un 7,5. Su explotación requiere acceso a la API sin interacción de otra persona y manipulando el parámetro de teléfono en la petición. Se dispone de un plazo máximo de 7 días. SonarQube también lo detectó en C.1 y lo clasificó como un problema de gravedad Blocker.
 
-## Sesión 2 (Partes D a F)
+## Sesión 2 (Partes D y F)
+
+### D.1 De ISO/IEC 25010 a requisitos medibles
+
+| ID | Característica · subcaracterística | Requisito medible | Cómo se mide (evidencia) |
+|---|---|---|---|
+| RC-3 | Fiabilidad · Disponibilidad | El servicio citas-api deberá mantener una disponibilidad mínima del 99,5 % durante una ventana de 30 días. Se considerarán disponibles las peticiones que no devuelvan errores HTTP 5xx. | Monitorización del servicio y panel de disponibilidad mediante el SLO de «Reservar cita». Se medirá en el Lab 5. El umbral del 99,5 % se justifica en D.2 tomando como referencia el borrador de SLO del Tema 3, §3.8.4, pág. 154. |
+| RC-4 | Mantenibilidad · Analizabilidad | Las funciones nuevas deberán tener una complejidad ciclomática V(G) ≤ 10. Este umbral también se aplicará a las funciones existentes cuando se refactoricen. | Regla C901 de Ruff, configurada con un umbral de complejidad 10 y ejecutada en G0 y G1. Actualmente C901 no está activa en la configuración del proyecto. La función reservar, con V(G) = 13, incumple el umbral y deberá abordarse en la refactorización de la Parte G. |
+| RC-5 | Mantenibilidad · Capacidad de ser probado (Testability) | Cada operación crítica de citas-api deberá disponer de al menos una prueba automatizada de caracterización. Las operaciones críticas son reservar cita, cancelar cita y consultar el historial de pacientes. | Ejecución de pytest -m caracterizacion y comprobación de que cada una de las tres operaciones dispone de al menos una prueba. |
+| RC-6 | Seguridad · Confidencialidad | Cada Pull Request deberá presentar cero hallazgos de la regla personalizada de Semgrep que detecta llamadas a text() con argumentos no literales. | Análisis SAST mediante una regla personalizada de Semgrep en cada PR. Resultado esperado: 0 hallazgos. Control disponible a partir de la Parte I. |
 
 ## Sesión 3 (Partes G y H)
 
