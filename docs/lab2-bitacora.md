@@ -210,6 +210,7 @@ En el diagnóstico de la Parte C se identificó una inyección SQL en el método
 
 Estado: pendiente de corrección. Se corregirá en esta Parte E, primero con una prueba que falla (evidencia E7a) y después con la consulta parametrizada y la prueba en verde (evidencia E7b).
 
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
