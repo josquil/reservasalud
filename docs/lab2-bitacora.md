@@ -134,6 +134,82 @@ Severidad High porque se trata de una inyección SQL, la vulnerabilidad afecta a
 | RC-5 | Mantenibilidad · Capacidad de ser probado (Testability) | Cada operación crítica de citas-api deberá disponer de al menos una prueba automatizada de caracterización. Las operaciones críticas son reservar cita, cancelar cita y consultar el historial de pacientes. | Ejecución de pytest -m caracterizacion y comprobación de que cada una de las tres operaciones dispone de al menos una prueba. |
 | RC-6 | Seguridad · Confidencialidad | Cada Pull Request deberá presentar cero hallazgos de la regla personalizada de Semgrep que detecta llamadas a text() con argumentos no literales. | Análisis SAST mediante una regla personalizada de Semgrep en cada PR. Resultado esperado: 0 hallazgos. Control disponible a partir de la Parte I. |
 
+
+## 1. Resultado de las pruebas de caracterización
+
+Se han ejecutado las pruebas mediante:
+
+```bash
+pytest -m caracterizacion -v
+```
+
+- Pruebas ejecutadas: 29.
+- Pruebas superadas: 29.
+- Pruebas fallidas: 0.
+
+Las pruebas documentan el comportamiento actual de `citas-api` antes de la refactorización de la Parte G. Su objetivo es detectar cambios de comportamiento, no comprobar que el comportamiento actual sea necesariamente correcto.
+
+## 2. Resumen de los 29 casos
+
+| Área | Casos | Comportamiento comprobado |
+|---|---|---|
+| Ejemplo de la guía | 1 | Reserva de dermatología: primer profesional y SMS. |
+| Reserva | 11 | Duración, asignación de profesionales, conflictos 409, normalización del teléfono, SMS y validaciones 422. |
+| Solapamiento de citas | 1 | Cardiología a las 10:00 y 10:15 con la misma profesional. |
+| Horario | 9 | Límites horarios, intervalos de 15 minutos, fines de semana y aceptación de citas que terminan después del cierre. |
+| Cancelación e historial | 7 | Cancelación, SMS, conflictos, citas inexistentes, liberación de huecos, historial y especialidades. |
+| **Total** | **29** | Todas superadas. |
+
+## 3. Clases de equivalencia y valores límite
+
+### Clases de equivalencia
+
+| Clase | ¿Válida? | Representante | Resultado observado |
+|---|---|---|---|
+| Antes de la apertura | No | 07:45 | Se rechaza. |
+| Dentro del horario, múltiplo de 15 | Sí | 08:15 | Se acepta. |
+| Después del último inicio | No | 19:45 | Se rechaza. |
+| Minuto no múltiplo de 15 | No | 10:07 | Se rechaza. |
+| Fin de semana | No | Un sábado | Se rechaza. |
+
+### Valores límite
+
+| Límite | Justo debajo | En el límite | Justo encima |
+|---|---|---|---|
+| Apertura | 07:45 (rechazado) | 08:00 | 08:15 |
+| Último inicio | 19:15 | 19:30 | 19:45 (rechazado) |
+
+Hallazgo: el sistema acepta una reserva de Cardiología a las 19:30, aunque la cita termina a las 20:15, después del horario de cierre.
+
+## 4. Hallazgos de comportamiento inesperado
+
+Se documentan dos comportamientos como parte del estado actual del sistema, sin corregirlos en esta fase:
+
+- **Solapamiento en Cardiología:** al reservar una cita a las 10:00 y otra a las 10:15, ambas se asignan a la misma profesional aunque sus duraciones se solapan. El sistema solo detecta conflictos cuando coinciden exactamente las horas de inicio. Prueba: `test_cardiologia_1000_y_1015_se_solapan_con_la_misma_profesional`. Issue asociado: #12.
+- **Reserva fuera del horario de cierre:** el sistema acepta una cita de Cardiología a las 19:30, de 45 minutos, que termina a las 20:15. Prueba: `test_cardiologia_a_las_1930_se_acepta_y_termina_despues_del_cierre`.
+
+Estos hallazgos deberán tenerse en cuenta durante la refactorización de la Parte G.
+
+## 5. Regla de cancelación de las 24 horas
+
+No se ha incorporado una prueba para comprobar la regla de cancelación con 24 horas de antelación.
+
+El comportamiento depende de la fecha y hora reales de ejecución, por lo que la misma prueba podría dar resultados distintos según el momento en que se ejecute. Por ejemplo, una cita prevista para mañana puede caer en sábado o ya fuera del horario de atención.
+
+En la Parte G se introducirá un reloj inyectable (`RelojFijo`) que permita controlar la fecha y hora durante las pruebas y comprobar esta regla de forma determinista.
+
+## 6. Vulnerabilidad de inyección SQL
+
+En el diagnóstico de la Parte C se identificó una inyección SQL en el método `historial` de `servicio_citas.py`. Se ha confirmado reproduciéndola contra la API local: la consulta `x' OR '1'='1` devuelve las citas de todos los pacientes.
+
+- Severidad asignada por el equipo: High.
+- Puntuación: CVSS 3.1: 7,5.
+- Clasificación de SonarQube Cloud: Blocker.
+- Riesgo: exposición de datos de salud y pérdida de confidencialidad de los historiales de pacientes.
+- Plazo de corrección: 7 días, según la sección 8 del PLAN-ACS para severidad alta.
+
+Estado: pendiente de corrección. Se corregirá en esta Parte E, primero con una prueba que falla (evidencia E7a) y después con la consulta parametrizada y la prueba en verde (evidencia E7b).
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
