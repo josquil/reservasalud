@@ -210,7 +210,54 @@ En el diagnóstico de la Parte C se identificó una inyección SQL en el método
 
 Estado: pendiente de corrección. Se corregirá en esta Parte E, primero con una prueba que falla (evidencia E7a) y después con la consulta parametrizada y la prueba en verde (evidencia E7b).
 
+### F.4  Revisar el trabajo de vuestro compañero
+
+**suggestion (non-blocking):** <qué cambiarías> because <motivo>. <propuesta concreta>.
+**question:** <duda real que no sabes responder mirando el diff>?
+**issue:** <problema que bloquea>. <por qué> y <cómo arreglarlo>.
+**praise:** <qué está bien y por qué>.
 
 ## Sesión 3 (Partes G y H)
+
+### G.8 - Medir tiempo y determinismo de la suite
+1. Pregunta. Cuando citas-api tenga 400 pruebas, ¿cuánto tardará la suite si todas fueran como las de caracterización y cuánto si el 90% fueran unitarias?
+
+2. Datos.
+
+| Dato  | Tu valor |
+|---|---|
+| Tiempo medio por prueba de caracterización  | 192,2 ms |
+| Tiempo medio por prueba unitaria | 7,5 ms |
+| Pruebas de la suite hipotética | 400 |
+| Fracción unitaria de la pirámide | 0,9 |
+
+3. Fórmulas
+
+Ttodas = N × tc. Tpirámide = f × N × tu + (1 − f) × N × tc.
+
+4. Sustitución.
+Ttodas = 400 × 192,2 =76.880 ms = 76,88 s.
+Tpirámide = 0,9 × 400 × 7,5 ms + 0,1 × 400 × 192,2 ms =2.700 ms + 7.688 ms = 10.388 ms ≈ 10,39 s.
+Cociente = 76,88 / 10,39 ≈ 7,4
+
+5. Comprobación de sentido.
+
+Si f =0, las dos fórmulas dan lo mismo: 76,88 s.
+
+Si f=1, la suite tarda N x tu =400×7,5 ms =3 s.
+
+El cociente 7,4 está entre 1 y tc / tu = 192,2/7,5≈25,6. Es coherente.
+
+6. Interpretación y decisión. Por tanto, la pirámide es unas 7,4 veces más rápida: 10,39 s frente a 76,88 s. Con 30 ejecuciones diarias se ahorran (76,88 − 10,39) × 30 ≈ 1.995 s, unos 33 minutos por persona y día.
+
+Mantener la pirámide de pruebas tradicional, apostando por una base sólida y amplia de pruebas unitarias y un volumen reducido de pruebas de integración. Esto garantiza un feedback rápido en el desarrollo y un mantenimiento sostenible a largo plazo.
+
+
+7. ¿Cumple vuestra suite unitaria el requisito de capacidad para ser probado? Sí. Las 12 pruebas unitarias ejercitan reservar, cancelar y consultar el historial con RepositorioEnMemoria, NotificadorEspia y RelojFijo, sin base de datos ni SMTP, y pasan con Docker parado (E10b). 
+
+¿Es determinista ahora la prueba de las 24 horas? Sí. La prueba de las 24 horas es completamente determinista porque hace uso de RelojFijo, lo que evita la dependencia de el reloj real. Para reforzarlo, se comprueban los valores límite: 24 h 1 min se permite, 24 h exactas se permite y 23 h 59 min se rechaza.
+
+Ahorro diario:
+El cálculo se plantea suponiendo 30 ejecuciones diarias, lo cual corresponde al supuesto del ejemplo de la guía y no a una medición propia. 
 
 ## Sesión 4 (Partes I y J)
