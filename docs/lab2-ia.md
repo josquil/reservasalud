@@ -16,7 +16,7 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 source .venv/bin/activate
 make arrancar
 docker compose ps
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-dev.txt 
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-dev.txt
 && .venv/bin/pip install --no-deps -e .
 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 7))
 Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
@@ -278,5 +278,5 @@ reservasalud-postgres-1    postgres:17.12-alpine     "docker-entrypoint.s…"   
 - Código recibido: no aplica.
 - Dónde lo usé: Parte F, `docs/revision-estructural.md` y `docs/evidencias/lab2/E8_revision-ia.md`
 - Propósito: comparar la revisión de la IA con la mía y auditar sus comentarios
-- Qué hace: perplexity revisó servicio_citas.py para obtener fallos que podría presentar el código, y luego lo comparé con lo mío. 
+- Qué hace: perplexity revisó servicio_citas.py para obtener fallos que podría presentar el código, y luego lo comparé con lo mío.
 - Evidencia de ejecución: salidas de `ruff check src --select B904` y `python3 /tmp/prueba_fechas.py`, y la tabla de `docs/revision-estructural.md`
