@@ -23,3 +23,6 @@
 | E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261231T123315Z.txt](E13b_20261231T123315Z.txt) | `ddf48c2` | https://github.com/josquil/reservasalud/actions/runs/52961458148 |
 | E14b | G3 la fusión sin aprobación se rechaza | [E14b_20261231T192947Z.txt](E14b_20261231T192947Z.txt) | `3bb05e1` | [https://github.com/josquil/reservasalud/pull/27](https://github.com/josquil/reservasalud/pull/27) |
 | E14c | G3 estado del PR sin aprobación | [E14c_20261231T192948Z.txt](E14c_20261231T192948Z.txt) | `3bb05e1` | [https://github.com/josquil/reservasalud/pull/27](https://github.com/josquil/reservasalud/pull/27) |
+| E12a | G0 Gitleaks bloquea un secreto | [E12a_20261231T211147Z.txt](E12a_20261231T211147Z.txt) | `0560dbe` | local |
+| E12b | G0 import-linter bloquea un import prohibido | [E12b_20261231T211513Z.txt](E12b_20261231T211513Z.txt) | `0560dbe` | local |
+| E12b | G0 import-linter bloquea un import prohibido | [E12b_20261231T211714Z.txt](E12b_20261231T211714Z.txt) | `0560dbe` | local |
