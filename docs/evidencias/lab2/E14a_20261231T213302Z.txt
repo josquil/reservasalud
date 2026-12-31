@@ -1,0 +1,15 @@
+== EVIDENCIA E14a · alumno=E020 · repo=josquil/reservasalud · rama=prueba/g1-semgrep · commit=f759a31 · hora=2026-12-31T21:33:02Z
+== QUÉ DEMUESTRA: G1 Semgrep bloquea con regla propia
+== ORDEN: bash -c gh run view 53041479880 --log-failed | grep -E 'sql-construida|Findings|Blocking'; gh pr checks
+
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-31T21:31:12.4932964Z │ 2 Code Findings │
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-31T21:31:12.4935243Z           ❰❰ Blocking ❱❱
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-31T21:31:12.4941256Z    ❯❯❱ semgrep.sql-construida-con-cadenas
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-31T21:31:12.4941567Z           ❰❰ Blocking ❱❱
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-31T21:31:12.4977204Z  • Findings: 2 (2 blocking)
+G1 · Build, estilo, arquitectura y pruebas	fail	31s	https://github.com/josquil/reservasalud/actions/runs/53041479880/job/164241742385	
+G1 · SAST (Semgrep)	fail	21s	https://github.com/josquil/reservasalud/actions/runs/53041479880/job/164241742715	
+G2 · SonarQube Cloud (Sonar way)	skipping	0	https://github.com/josquil/reservasalud/actions/runs/53041479880/job/164241989173	
+G1 · SCA (Trivy)	pass	14s	https://github.com/josquil/reservasalud/actions/runs/53041479880/job/164241742755	
+
+== CÓDIGO DE SALIDA: 1
