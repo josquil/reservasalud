@@ -267,3 +267,6 @@ Añadí a dominio/modelos.py dos imports prohibidos, smtplib y sqlalchemy. El co
 El contrato se rompe porque aplicacion llega a smtplib y sqlalchemy a través de dominio.modelos, aunque su código no cambie. Una dependencia prohibida puede colarse en una capa por un módulo del que depende, y una revisión manual de aplicacion/ no la vería. Por eso los contratos se evalúan sobre el grafo completo de imports y no solo sobre las líneas de cada archivo. Además, la cadena indica dónde está el problema: se corrige en dominio.modelos, no en los casos de uso.
 
 ## Sesión 4 (Partes I y J)
+
+### I - CodeOwners y regla definitiva de main
+Las reglas se han endurecido después de subir el archivo CODEOWNERS.
