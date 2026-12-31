@@ -260,4 +260,10 @@ Mantener la pirámide de pruebas tradicional, apostando por una base sólida y a
 Ahorro diario:
 El cálculo se plantea suponiendo 30 ejecuciones diarias, lo cual corresponde al supuesto del ejemplo de la guía y no a una medición propia. 
 
+### H.2 - Prueba de fuego: romperla a propósito 
+¿Por qué se rompe también el contrato de los casos de uso si no habéis tocado `aplicacion/`? 
+Añadí a dominio/modelos.py dos imports prohibidos, smtplib y sqlalchemy. El contrato de los casos de uso es de tipo forbidden y prohíbe esos módulos de forma directa o indirecta. aplicacion/citas.py importa dominio.modelos (línea 5), y dominio.modelos importa smtplib (línea 3) y sqlalchemy (línea 4). lint-imports mostró esa cadena completa en la E11a, que terminó con código de salida 1 y dos contratos rotos: el del dominio y el de los casos de uso.
+¿Qué os dice eso sobre las dependencias transitivas?
+El contrato se rompe porque aplicacion llega a smtplib y sqlalchemy a través de dominio.modelos, aunque su código no cambie. Una dependencia prohibida puede colarse en una capa por un módulo del que depende, y una revisión manual de aplicacion/ no la vería. Por eso los contratos se evalúan sobre el grafo completo de imports y no solo sobre las líneas de cada archivo. Además, la cadena indica dónde está el problema: se corrige en dominio.modelos, no en los casos de uso.
+
 ## Sesión 4 (Partes I y J)
