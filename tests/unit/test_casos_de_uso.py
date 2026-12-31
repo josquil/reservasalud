@@ -3,6 +3,7 @@
 from datetime import datetime, timedelta
 
 import pytest
+from src.citas_api.aplicacion.citas import ConsultarHistorial
 
 from citas_api.aplicacion.citas import CancelarCita, ReservarCita
 from citas_api.dominio.errores import (
@@ -117,3 +118,14 @@ def test_regla_24_horas(antelacion, permitido, repo, espia):
 
         assert len(espia.enviados) == 1
         assert repo.obtener(cita.id).estado == "activa"
+
+
+def test_historial_ordenado_por_fecha_y_solo_del_paciente(repo, espia):
+    reservar = ReservarCita(repo, espia, RelojFijo(AHORA))
+    reservar("Paciente Uno", "600111222", "dermatologia", "2026-12-01T09:00:00")
+    reservar("Paciente Uno", "600111222", "dermatologia", LUNES_10)
+    reservar("Paciente Dos", "600111333", "dermatologia", LUNES_10)
+
+    historial = ConsultarHistorial(repo)("600111222")
+
+    assert [c.inicio.isoformat() for c in historial] == [LUNES_10, "2026-12-01T09:00:00"]
