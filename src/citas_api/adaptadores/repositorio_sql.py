@@ -136,8 +136,7 @@ class RepositorioCitasSQL:
                     "SELECT c.id, c.profesional_id, p.nombre, c.paciente, c.telefono,"
                     " c.especialidad, c.inicio, c.fin, c.estado"
                     " FROM citas c JOIN profesionales p ON p.id = c.profesional_id"
-                    " WHERE c.telefono = :tel ORDER BY c.inicio"
-                ),
-                {"tel": telefono},
+                    f" WHERE c.telefono = '{telefono}' ORDER BY c.inicio"
+                )
             ).all()
         return [_a_cita(f) for f in filas]
