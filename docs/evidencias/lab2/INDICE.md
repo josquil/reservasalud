@@ -11,4 +11,9 @@
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261229T150533Z.txt](E7a_20261229T150533Z.txt) | `da5dba2` |  |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261229T151503Z.txt](E7b_20261229T151503Z.txt) | `da5dba2` |  |
 | E6 | Suite de caracterización completa en verde | [E6_20261229T151507Z.txt](E6_20261229T151507Z.txt) | `da5dba2` |  |
-| E8 | Revisión de la IA tal cual (Perplexity, chat, 2026-12-29) y su auditoría en docs/revision-estructural.md | [E8_revision-ia.md](E8_revision-ia.md) | `c6c49b4` | chat || E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261230T104058Z.txt](E9_20261230T104058Z.txt) | `bccfd9a` |  |
+| E8 | Revisión de la IA tal cual (Perplexity, chat, 2026-12-29) y su auditoría en docs/revision-estructural.md | [E8_revision-ia.md](E8_revision-ia.md) | `c6c49b4` | chat |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261230T104058Z.txt](E9_20261230T104058Z.txt) | `bccfd9a` | https://github.com/josquil/reservasalud/pull/19 |
+| E10a | Medición de cinco ejecuciones de cada suite | [E10a_20261230T111752Z.txt](E10a_20261230T111752Z.txt) | `061025e` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261230T111945Z.txt](E10b_20261230T111945Z.txt) | `061025e` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T090802Z.txt](E10b_20261231T090802Z.txt) | `061025e` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T092453Z.txt](E10b_20261231T092453Z.txt) | `832a80f` |  |
