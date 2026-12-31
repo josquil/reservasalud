@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E020 · repo=josquil/reservasalud · rama=docs/bitacora-g3 · commit=3bb05e1 · hora=2026-12-31T19:29:47Z
+== QUÉ DEMUESTRA: G3 la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge --squash
+
+X Pull request josquil/reservasalud#27 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1
