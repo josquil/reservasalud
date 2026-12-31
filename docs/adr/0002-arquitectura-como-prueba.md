@@ -1,6 +1,6 @@
 # ADR-0002: Convertimos la arquitectura en una prueba con import-linter
 
-- **Estado:** propuesta 
+- **Estado:** aceptada
 - **Fecha:** 2026-12-31
 - **Decisores:** equipo de desarrollo de citas-api (josquil, prin22)
 
