@@ -21,5 +21,5 @@
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261231T100412Z.txt](E11b_20261231T100412Z.txt) | `a37bb82` | https://github.com/josquil/reservasalud/pull/23 |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261231T123158Z.txt](E13a_20261231T123158Z.txt) | `ddf48c2` | https://github.com/josquil/reservasalud/actions/runs/52958954353 |
 | E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261231T123315Z.txt](E13b_20261231T123315Z.txt) | `ddf48c2` | https://github.com/josquil/reservasalud/actions/runs/52961458148 |
-| E14b | G3 la fusión sin aprobación se rechaza | [E14b_20261231T192947Z.txt](E14b_20261231T192947Z.txt) | `3bb05e1` |  |
-| E14c | G3 estado del PR sin aprobación | [E14c_20261231T192948Z.txt](E14c_20261231T192948Z.txt) | `3bb05e1` |  |
+| E14b | G3 la fusión sin aprobación se rechaza | [E14b_20261231T192947Z.txt](E14b_20261231T192947Z.txt) | `3bb05e1` | [https://github.com/josquil/reservasalud/pull/27](https://github.com/josquil/reservasalud/pull/27) |
+| E14c | G3 estado del PR sin aprobación | [E14c_20261231T192948Z.txt](E14c_20261231T192948Z.txt) | `3bb05e1` | [https://github.com/josquil/reservasalud/pull/27](https://github.com/josquil/reservasalud/pull/27) |
