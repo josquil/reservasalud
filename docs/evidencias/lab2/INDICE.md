@@ -17,5 +17,5 @@
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261230T111945Z.txt](E10b_20261230T111945Z.txt) | `061025e` | https://github.com/josquil/reservasalud/pull/21 |
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T090802Z.txt](E10b_20261231T090802Z.txt) | `061025e` | https://github.com/josquil/reservasalud/pull/21  |
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T092453Z.txt](E10b_20261231T092453Z.txt) | `832a80f` | https://github.com/josquil/reservasalud/pull/21 |
-| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261231T100253Z.txt](E11a_20261231T100253Z.txt) | `a37bb82` |  |
-| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261231T100412Z.txt](E11b_20261231T100412Z.txt) | `a37bb82` |  |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261231T100253Z.txt](E11a_20261231T100253Z.txt) | `a37bb82` | https://github.com/josquil/reservasalud/pull/23 |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261231T100412Z.txt](E11b_20261231T100412Z.txt) | `a37bb82` | https://github.com/josquil/reservasalud/pull/23 |
