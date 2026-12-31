@@ -13,7 +13,9 @@
 | E6 | Suite de caracterización completa en verde | [E6_20261229T151507Z.txt](E6_20261229T151507Z.txt) | `da5dba2` |  |
 | E8 | Revisión de la IA tal cual (Perplexity, chat, 2026-12-29) y su auditoría en docs/revision-estructural.md | [E8_revision-ia.md](E8_revision-ia.md) | `c6c49b4` | chat |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261230T104058Z.txt](E9_20261230T104058Z.txt) | `bccfd9a` | https://github.com/josquil/reservasalud/pull/19 |
-| E10a | Medición de cinco ejecuciones de cada suite | [E10a_20261230T111752Z.txt](E10a_20261230T111752Z.txt) | `061025e` |  |
-| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261230T111945Z.txt](E10b_20261230T111945Z.txt) | `061025e` |  |
-| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T090802Z.txt](E10b_20261231T090802Z.txt) | `061025e` |  |
-| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T092453Z.txt](E10b_20261231T092453Z.txt) | `832a80f` |  |
+| E10a | Medición de cinco ejecuciones de cada suite | [E10a_20261230T111752Z.txt](E10a_20261230T111752Z.txt) | `061025e` | https://github.com/josquil/reservasalud/pull/21 |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261230T111945Z.txt](E10b_20261230T111945Z.txt) | `061025e` | https://github.com/josquil/reservasalud/pull/21 |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T090802Z.txt](E10b_20261231T090802Z.txt) | `061025e` | https://github.com/josquil/reservasalud/pull/21  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T092453Z.txt](E10b_20261231T092453Z.txt) | `832a80f` | https://github.com/josquil/reservasalud/pull/21 |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261231T100253Z.txt](E11a_20261231T100253Z.txt) | `a37bb82` |  |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261231T100412Z.txt](E11b_20261231T100412Z.txt) | `a37bb82` |  |
