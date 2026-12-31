@@ -19,3 +19,5 @@
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261231T092453Z.txt](E10b_20261231T092453Z.txt) | `832a80f` | https://github.com/josquil/reservasalud/pull/21 |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261231T100253Z.txt](E11a_20261231T100253Z.txt) | `a37bb82` | https://github.com/josquil/reservasalud/pull/23 |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261231T100412Z.txt](E11b_20261231T100412Z.txt) | `a37bb82` | https://github.com/josquil/reservasalud/pull/23 |
+| E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261231T123158Z.txt](E13a_20261231T123158Z.txt) | `ddf48c2` | https://github.com/josquil/reservasalud/actions/runs/52958954353 |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261231T123315Z.txt](E13b_20261231T123315Z.txt) | `ddf48c2` | https://github.com/josquil/reservasalud/actions/runs/52961458148 |

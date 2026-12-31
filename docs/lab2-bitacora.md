@@ -44,7 +44,7 @@ La evidencia docs/evidencias/lab2/E3_20261226T205927Z.txt demuestra la reserva, 
 
 ### B.4 Mapa de componentes
 ¿Cuántas flechas rojas os han salido? ¿Qué significa eso para probar `reservar` sin arrancar Docker?
-Han salido 3: create_engine -> PostgreSQL, smtplib.SMTP -> Mailpit y la última de datetime.now -> reloj del sistema. Esto significa que sin las dependencias externas: PostgreSQL, Mailpit y reloj del sistema (ya que el resultado depende de la hora de ejecución), no se podría reservar sin arrancar Docker. import os posiblemente se esté usando para variables de entorno, por lo que no requiere usar Docker ni de otro servicio. 
+Han salido 3: create_engine -> PostgreSQL, smtplib.SMTP -> Mailpit y la última de datetime.now -> reloj del sistema. Esto significa que sin las dependencias externas: PostgreSQL, Mailpit y reloj del sistema (ya que el resultado depende de la hora de ejecución), no se podría reservar sin arrancar Docker. import os posiblemente se esté usando para variables de entorno, por lo que no requiere usar Docker ni de otro servicio.
 
 ### C.1 Primer análisis en SonarQube Cloud
 | Medida | Valor | Qué os dice |
@@ -93,7 +93,7 @@ Valor de Ruff para `reservar`: 13.
 
 ¿Significa que el código es bueno que `ruff check src` encuentre un único problema (B904)? No tiene por qué, ya que Ruff depende de las reglas que tenga activadas, con las que tiene actualmente solo encontró que al lanzar una excepción dentro de un bloque except, sería mejor usar raise...from err, por ejemplo.
 
-Umbral de V(G) que propongo para el código nuevo: propongo un máximo de 10 de complejidad ciclomática para las funciones nuevas. reservar supera el límite y es mejor dividirla en funciones más pequeñas. Las demás funciones están por debajo del umbral. 
+Umbral de V(G) que propongo para el código nuevo: propongo un máximo de 10 de complejidad ciclomática para las funciones nuevas. reservar supera el límite y es mejor dividirla en funciones más pequeñas. Las demás funciones están por debajo del umbral.
 
 ### C.3 Hotspots y bus factor en el historial
 
@@ -253,15 +253,15 @@ El cociente 7,4 está entre 1 y tc / tu = 192,2/7,5≈25,6. Es coherente.
 Mantener la pirámide de pruebas tradicional, apostando por una base sólida y amplia de pruebas unitarias y un volumen reducido de pruebas de integración. Esto garantiza un feedback rápido en el desarrollo y un mantenimiento sostenible a largo plazo.
 
 
-7. ¿Cumple vuestra suite unitaria el requisito de capacidad para ser probado? Sí. Las 12 pruebas unitarias ejercitan reservar, cancelar y consultar el historial con RepositorioEnMemoria, NotificadorEspia y RelojFijo, sin base de datos ni SMTP, y pasan con Docker parado (E10b). 
+7. ¿Cumple vuestra suite unitaria el requisito de capacidad para ser probado? Sí. Las 12 pruebas unitarias ejercitan reservar, cancelar y consultar el historial con RepositorioEnMemoria, NotificadorEspia y RelojFijo, sin base de datos ni SMTP, y pasan con Docker parado (E10b).
 
 ¿Es determinista ahora la prueba de las 24 horas? Sí. La prueba de las 24 horas es completamente determinista porque hace uso de RelojFijo, lo que evita la dependencia de el reloj real. Para reforzarlo, se comprueban los valores límite: 24 h 1 min se permite, 24 h exactas se permite y 23 h 59 min se rechaza.
 
 Ahorro diario:
-El cálculo se plantea suponiendo 30 ejecuciones diarias, lo cual corresponde al supuesto del ejemplo de la guía y no a una medición propia. 
+El cálculo se plantea suponiendo 30 ejecuciones diarias, lo cual corresponde al supuesto del ejemplo de la guía y no a una medición propia.
 
-### H.2 - Prueba de fuego: romperla a propósito 
-¿Por qué se rompe también el contrato de los casos de uso si no habéis tocado `aplicacion/`? 
+### H.2 - Prueba de fuego: romperla a propósito
+¿Por qué se rompe también el contrato de los casos de uso si no habéis tocado `aplicacion/`?
 Añadí a dominio/modelos.py dos imports prohibidos, smtplib y sqlalchemy. El contrato de los casos de uso es de tipo forbidden y prohíbe esos módulos de forma directa o indirecta. aplicacion/citas.py importa dominio.modelos (línea 5), y dominio.modelos importa smtplib (línea 3) y sqlalchemy (línea 4). lint-imports mostró esa cadena completa en la E11a, que terminó con código de salida 1 y dos contratos rotos: el del dominio y el de los casos de uso.
 ¿Qué os dice eso sobre las dependencias transitivas?
 El contrato se rompe porque aplicacion llega a smtplib y sqlalchemy a través de dominio.modelos, aunque su código no cambie. Una dependencia prohibida puede colarse en una capa por un módulo del que depende, y una revisión manual de aplicacion/ no la vería. Por eso los contratos se evalúan sobre el grafo completo de imports y no solo sobre las líneas de cada archivo. Además, la cadena indica dónde está el problema: se corrige en dominio.modelos, no en los casos de uso.

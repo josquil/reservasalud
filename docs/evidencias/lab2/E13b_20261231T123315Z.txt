@@ -1,0 +1,10 @@
+== EVIDENCIA E13b · alumno=E020 · repo=josquil/reservasalud · rama=ci/gates-g0-g2 · commit=ddf48c2 · hora=2026-12-31T12:33:15Z
+== QUÉ DEMUESTRA: G1 y G2 en verde: cuatro checks superados
+== ORDEN: gh pr checks 26
+
+G1 · Build, estilo, arquitectura y pruebas	pass	41s	https://github.com/josquil/reservasalud/actions/runs/52961458148/job/163975038473	
+G1 · SAST (Semgrep)	pass	23s	https://github.com/josquil/reservasalud/actions/runs/52961458148/job/163975038180	
+G1 · SCA (Trivy)	pass	19s	https://github.com/josquil/reservasalud/actions/runs/52961458148/job/163975038505	
+G2 · SonarQube Cloud (Sonar way)	pass	53s	https://github.com/josquil/reservasalud/actions/runs/52961458148/job/163975387157	
+
+== CÓDIGO DE SALIDA: 0
