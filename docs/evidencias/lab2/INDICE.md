@@ -27,3 +27,4 @@
 | E12b | G0 import-linter bloquea un import prohibido | [E12b_20261231T211513Z.txt](E12b_20261231T211513Z.txt) | `0560dbe` | local |
 | E12b | G0 import-linter bloquea un import prohibido | [E12b_20261231T211714Z.txt](E12b_20261231T211714Z.txt) | `0560dbe` | local |
 | E14a | G1 Semgrep bloquea con regla propia | [E14a_20261231T213302Z.txt](E14a_20261231T213302Z.txt) | `f759a31` | https://github.com/josquil/reservasalud/actions/runs/53041479880 |
+| E15 | Release v1.0.0 con notas y paquete de evidencias | [E15_20270101T003546Z.txt](E15_20270101T003546Z.txt) | `99450f6` | https://github.com/josquil/reservasalud/releases/tag/v1.0.0 |
