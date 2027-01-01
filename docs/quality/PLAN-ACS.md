@@ -1,10 +1,10 @@
-# Plan de ACS · ReservaSalud · v1.0
+# Plan de ACS · ReservaSalud · v0.1
 
 | Versión | Fecha | Autor | Cambios |
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-29 | josquil | Secciones 1, 2, 3, 5, 6, 7, 8, 12, 13 y 14: alcance, RC-1 a RC-6, normativa, roles, DoD, pruebas, gates G0-G3, seguridad, métricas, riesgos y revisión |
-| 1.0 | 2026-12-31 | josquil | Cierre del Lab 2: gates G0-G3 implantados con su evidencia, métricas v1.0.0 y arquitectura hexagonal. |
+| 0.1 | 2026-12-31 | josquil | Cierre del Lab 2: gates G0-G3 implantados con su evidencia, métricas v1.0.0 y arquitectura hexagonal. |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 
