@@ -1,9 +1,10 @@
-# Plan de ACS · ReservaSalud · v0.1
+# Plan de ACS · ReservaSalud · v1.0
 
 | Versión | Fecha | Autor | Cambios |
 |---|---|---|---|
 | 0.0 | — | — | Plantilla vacía |
 | 0.1 | 2026-12-29 | josquil | Secciones 1, 2, 3, 5, 6, 7, 8, 12, 13 y 14: alcance, RC-1 a RC-6, normativa, roles, DoD, pruebas, gates G0-G3, seguridad, métricas, riesgos y revisión |
+| 1.0 | 2026-12-31 | josquil | Cierre del Lab 2: gates G0-G3 implantados con su evidencia, métricas v1.0.0 y arquitectura hexagonal. |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 
@@ -32,7 +33,7 @@ Los siguientes seis requisitos de calidad medibles definen los criterios de acep
 | RC-1 | Seguridad · Confidencialidad | Cero vulnerabilidades altas o críticas abiertas una vez superados los plazos de corrección definidos en la sección 8. | Semgrep y Trivy en G1, SonarQube Cloud en G2. |
 | RC-2 | Mantenibilidad · Modularidad | Cero contratos de arquitectura incumplidos en la rama `main`. | `import-linter` en G0 y G1. |
 | RC-3 | Fiabilidad · Disponibilidad | El servicio `citas-api` deberá mantener una disponibilidad mínima del 99,5 % durante una ventana móvil de 30 días. Las peticiones que devuelvan respuestas HTTP 5xx se considerarán indisponibles. | Monitorización del servicio y panel del SLO «Reservar cita». Se medirá en el Lab 5. |
-| RC-4 | Mantenibilidad · Analizabilidad | Las funciones nuevas deberán tener una complejidad ciclomática V(G) ≤ 10. El mismo umbral se aplicará a las funciones existentes cuando sean refactorizadas. | Regla C901 de Ruff con umbral 10, ejecutada en G0 y G1. Actualmente no está activada. La función `reservar` tiene V(G) = 13 y requiere una refactorización en la Parte G. |
+| RC-4 | Mantenibilidad · Analizabilidad | Las funciones nuevas deberán tener una complejidad ciclomática V(G) ≤ 10. El mismo umbral se aplicará a las funciones existentes cuando sean refactorizadas. | Medida manualmente con Ruff (regla C901, umbral 10) en el Lab 2. La activación automática en G0 y G1 queda como mejora futura. |
 | RC-5 | Mantenibilidad · Capacidad de ser probado (Testability) | Cada operación crítica de `citas-api` deberá disponer de al menos una prueba automatizada de caracterización. Las operaciones críticas son reservar citas, cancelar citas y consultar el historial de pacientes. | Ejecución de `pytest -m caracterizacion`, comprobando que cada operación crítica dispone de al menos una prueba. |
 | RC-6 | Seguridad · Confidencialidad | Cada Pull Request deberá presentar cero hallazgos de la regla personalizada de Semgrep que detecta llamadas a `text()` con argumentos no literales. | Análisis SAST mediante una regla personalizada de Semgrep ejecutada en cada PR. Resultado esperado: 0 hallazgos. Disponible a partir de la Parte I. |
 
@@ -201,60 +202,89 @@ Los Quality Gates son controles que permiten verificar que los cambios realizado
 
 ### 7.1 G0 – Controles locales y análisis estático (Lab 2)
 
-**Criterio:** comprobar la calidad estática del código y el cumplimiento de los contratos de arquitectura antes de enviar un Pull Request.
 
-**Umbral:** cero errores de Ruff en el código nuevo o modificado y cero contratos de arquitectura incumplidos según `import-linter`. La regla C901 de Ruff tendrá como umbral previsto una complejidad ciclomática V(G) ≤ 10.
+**Criterio:** comprobar la calidad estática del código, la ausencia de secretos y el cumplimiento de los contratos de arquitectura antes de enviar un Pull Request.
+
+
+**Umbral:** cero errores de Ruff en el código nuevo o modificado, cero secretos detectados por Gitleaks y cero contratos de arquitectura incumplidos según `import-linter`. La regla C901 de Ruff tendrá como umbral previsto una complejidad ciclomática V(G) ≤ 10.
+
 
 **Acción:** HARD GATE. Si algún control falla, deberán corregirse los problemas antes de continuar.
 
+
 **Responsable:** desarrollador que realiza los cambios.
 
-**Evidencia:** salida de `ruff check` e `import-linter` pegada en el Pull Request. En la Parte I se prevé automatizar estos controles mediante pre-commit o GitHub Actions.
+
+**Evidencia:** Gitleaks bloquea un secreto (E12a) e `import-linter` bloquea un import prohibido (E12b). Ruff, Gitleaks y los contratos de arquitectura se ejecutan en pre-commit, como se ve en la salida de E12a y E12b.
+
 
 ### 7.2 G1 – Pruebas y análisis de seguridad (Lab 2)
 
+
 **Criterio:** comprobar que las pruebas automatizadas se ejecutan correctamente, que se respetan los contratos de arquitectura y que los cambios no introducen vulnerabilidades de seguridad.
 
+
 **Umbral:**
+
 
 - Cero contratos de arquitectura incumplidos según `import-linter`.
 - Todas las pruebas automatizadas pasan con `pytest`.
 - Todas las pruebas de caracterización pasan con `pytest -m caracterizacion`.
 - Cero vulnerabilidades altas o críticas nuevas sin gestionar conforme a los plazos de la sección 8, según los análisis de Semgrep y Trivy.
-- Cero hallazgos de la regla personalizada de Semgrep definida en RC-6 (llamadas a `text()` con argumentos no literales). Este control estará disponible desde la Parte I.
+- Cero hallazgos de la regla personalizada de Semgrep `sql-construida-con-cadenas`, definida en RC-6 (llamadas a `text()` con argumentos no literales).
 - La regla C901 de Ruff tendrá como umbral previsto V(G) ≤ 10, también aplicado en G1.
+
 
 **Acción:** HARD GATE. Los fallos de pruebas, los contratos de arquitectura incumplidos y los problemas de seguridad que incumplan los criterios establecidos deberán resolverse antes de integrar los cambios.
 
+
 **Responsable:** desarrollador, con el apoyo del revisor de seguridad.
 
-**Evidencia:** resultados de `pytest`, `pytest -m caracterizacion`, `import-linter` y Ruff, e informes de Semgrep y Trivy.
+
+**Evidencia:**
+- `pytest` y pruebas de caracterización en ejecuciones locales: E6 y E10b.
+- Contratos de arquitectura: E11a y E11b.
+- Semgrep con la regla `sql-construida-con-cadenas` bloquea: E14a.
+- Trivy bloquea y luego pasa: E13a y E13b.
+
 
 ### 7.3 G2 – Análisis de calidad en SonarQube Cloud (Lab 2)
 
+
 **Criterio:** verificar la calidad del código mediante el análisis automatizado de SonarQube Cloud.
+
 
 **Umbral:** el Quality Gate «Sonar way» debe superarse en el código nuevo, sin nuevos problemas que incumplan sus condiciones.
 
+
 **Acción:** HARD GATE. Si el Quality Gate no se supera, deberán revisarse y corregirse los problemas detectados antes de integrar los cambios.
+
 
 **Responsable:** desarrollador, que revisará los resultados, y responsable del proyecto, que supervisará el cumplimiento.
 
-**Evidencia:** resultado del Quality Gate y análisis de SonarQube Cloud.
+
+**Evidencia:** Quality Gate «Sonar way» ejecutado desde CI (E13b).
+
 
 Las siete incidencias de seguridad identificadas en la línea base inicial se gestionarán conforme a los plazos de corrección establecidos en la sección 8. No bloquean por sí mismas el gate G2, ya que este evalúa las condiciones de calidad del código nuevo.
 
+
 ### 7.4 G3 – Revisión de código (Lab 2)
+
 
 **Criterio:** garantizar que cada Pull Request sea revisado por una persona distinta de su autor y por el responsable del código asignado.
 
+
 **Umbral:** al menos una aprobación de una persona distinta del autor en cada Pull Request.
+
 
 **Acción:** HARD GATE. No se podrá integrar un Pull Request sin la aprobación del revisor asignado.
 
+
 **Responsable:** responsable del código asignado como revisor.
 
-**Evidencia:** aprobación y registro de actividad del Pull Request en GitHub. Mientras no esté configurada la protección de la rama `main`, este control se aplicará como convención del equipo, sin protección de rama todavía.
+
+**Evidencia:** una fusión sin aprobación es rechazada y el Pull Request queda en estado `REVIEW_REQUIRED` (E14b y E14c). El ruleset de `main` está configurado (E2), por lo que este control no depende solo de la convención del equipo.
 
 ## 8. Seguridad y cadena de suministro  ·  Lab 2 y Lab 4
 
@@ -264,7 +294,7 @@ La seguridad de ReservaSalud se garantizará mediante análisis estáticos del c
 
 El análisis estático de seguridad se realizará mediante las siguientes herramientas:
 
-- **Semgrep (G1):** analizará el código fuente para detectar patrones de código potencialmente vulnerables. En la Parte I se incorporará una regla personalizada para detectar llamadas a `text()` con argumentos no literales, de acuerdo con RC-6.
+- **Semgrep (G1):** analizará el código fuente para detectar patrones de código potencialmente vulnerables. En la Parte I se incorporó una regla personalizada para detectar llamadas a `text()` con argumentos no literales, de acuerdo con RC-6.
 - **SonarQube Cloud (G2):** realizará un análisis de calidad y seguridad del código, identificando vulnerabilidades y problemas de seguridad. Se utilizará el Quality Gate «Sonar way» para comprobar el cumplimiento de los criterios establecidos para el código nuevo.
 
 Los hallazgos detectados deberán revisarse, clasificarse y gestionarse según los plazos establecidos en el apartado 8.4.
@@ -276,7 +306,7 @@ No se incorporarán nuevas dependencias sin justificar su necesidad, versión y 
 
 ### 8.3 Detección de secretos
 
-La detección automatizada de secretos, como contraseñas, tokens y credenciales, se incorporará en el Lab 4. Hasta entonces, el equipo deberá revisar los cambios para evitar que se introduzcan secretos o credenciales en el código fuente, los commits o los registros del proyecto.
+La detección automatizada de secretos (contraseñas, tokens y credenciales) se ejecuta con Gitleaks en G0 (pre-commit) desde el Lab 2 (evidencia E12a).
 
 ### 8.4 Plazos de corrección de vulnerabilidades
 
@@ -340,28 +370,26 @@ Para comprobar la evolución de la calidad se utilizarán las siguientes métric
 Los resultados de calidad se documentarán mediante las evidencias generadas por las herramientas de análisis y pruebas. Se utilizarán los siguientes mecanismos:
 
 - **SonarQube Cloud:** seguimiento de incidencias, vulnerabilidades, deuda técnica y cumplimiento del Quality Gate.
-- **Ruff e `import-linter`:** comprobación de complejidad ciclomática y contratos de arquitectura.
+- **Ruff e `import-linter`:** Ruff (regla C901, medición manual) e import-linter: comprobación de la complejidad ciclomática y de los contratos de arquitectura.
 - **Semgrep y Trivy:** seguimiento de vulnerabilidades en el código y las dependencias.
 - **pytest:** registro de los resultados de las pruebas automatizadas y de caracterización.
 - **Git:** seguimiento de los archivos modificados, la participación de los autores y la concentración de conocimiento.
 
 Los resultados relevantes se incorporarán a la documentación y a las evidencias del proyecto para facilitar su revisión y comparación.
 
-### 12.4 Comparación de métricas: línea base y versión v1.0.0 (Lab 5)
+### 12.4 Comparación de métricas: línea base y versión v1.0.0
 
-En el Lab 5 se realizará una comparación entre la línea base inicial y los resultados obtenidos en la versión v1.0.0.
 
-| Métrica | Línea base (Lab 2) | v1.0.0 (Lab 5) |
+| Métrica | Línea base (Lab 2) | v1.0.0 (cierre Lab 2) |
 |---|---|---|
-| Incidencias de seguridad | 7 | |
-| Inyección SQL en `historial` | 1 (High, CVSS 3.1 7,5) | |
-| Complejidad ciclomática de `reservar` | V(G) = 13 | |
-| Change hotspots | `servicio_citas.py`: 10 modificaciones | |
-| Bus factor | 2 autores en `servicio_citas.py`; el 80 % de los commits es de uno | |
-| Contratos de arquitectura incumplidos | No medido en la línea base | |
-| Pruebas de caracterización | Pendientes de implementación | |
+| Incidencias de seguridad | 7 | 0 |
+| Inyección SQL en `historial` | 1 (High, CVSS 3.1 7,5) | 0 |
+| Complejidad ciclomática de `reservar` | V(G) = 13 | `reservar` ya no está entre las funciones complejas; su lógica está en ReservarCita.__call__(3) y validar_solicitud (8). El máximo es V(G) = 8 |
+| Change hotspots | `servicio_citas.py`: 10 modificaciones | servicio_citas.py: 12 modificaciones (incluye refactorización y borrado) |
+| Bus factor | 2 autores en `servicio_citas.py`; el 80 % de los commits es de uno | 4 autores en src/citas_api: 62 % de Marta Ruiz y el resto de josquil, Óscar Lema e Irene Sáez. |
+| Contratos de arquitectura incumplidos | No medido en la línea base | 0 (3 cumplidos) |
+| Pruebas de caracterización | Pendientes de implementación | 30 pasan (de 42 pruebas totales, todas pasan) |
 
-Los valores de la columna v1.0.0 se completarán con los resultados reales obtenidos durante el Lab 5, sin establecer valores ficticios.
 
 El objetivo de esta comparación será evaluar la evolución de la seguridad, la mantenibilidad, la fiabilidad y la capacidad de prueba de `citas-api` respecto a su estado inicial.
 
